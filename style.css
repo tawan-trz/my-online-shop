@@ -1,0 +1,122 @@
+/* รีเซ็ตค่าเริ่มต้นและตั้งค่าฟอนต์ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f8f9fa;
+  color: #1a1a1a;
+  line-height: 1.6;
+}
+
+/* ส่วนหัวและเมนูนำทาง (Navbar) */
+header {
+  background-color: #111111;
+  color: #ffffff;
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header h1 {
+  font-size: 1.6rem;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+nav a {
+  color: #e0e0e0;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 0.95rem;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #ffffff;
+}
+
+/* ส่วนแบนเนอร์หลัก (Hero Section) */
+section:first-of-type {
+  background: linear-gradient(135deg, #1f1f1f 0%, #3a3a3a 100%);
+  color: #ffffff;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+section:first-of-type h2 {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+section:first-of-type p {
+  font-size: 1.1rem;
+  color: #cccccc;
+  margin-bottom: 25px;
+}
+
+/* จัดวางรายการสินค้าแบบ Grid */
+main {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+article {
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+article h3 {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+article p {
+  color: #555555;
+  margin-bottom: 16px;
+}
+
+/* ปุ่มกด (Button) */
+button {
+  background-color: #111111;
+  color: #ffffff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #333333;
+}
+
+/* ส่วนท้ายเว็บ (Footer) */
+footer {
+  background-color: #111111;
+  color: #888888;
+  text-align: center;
+  padding: 25px;
+  margin-top: 60px;
+  font-size: 0.9rem;
+}
