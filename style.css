@@ -222,3 +222,51 @@ footer {
   padding: 12px;
   font-size: 16px;
 }
+/* แถบค้นหาและปุ่มกรองหมวดหมู่ */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+#search-input {
+  padding: 10px 14px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font-size: 15px;
+  min-width: 240px;
+  outline: none;
+}
+
+#search-input:focus {
+  border-color: #111111;
+}
+
+.category-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  background: #eeeeee;
+  color: #111111;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  background: #dddddd;
+}
+
+.filter-btn.active {
+  background: #111111;
+  color: #ffffff;
+}
