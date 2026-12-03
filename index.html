@@ -25,8 +25,23 @@
     </section>
 
 <!-- ส่วนแสดงรายการสินค้า (Product Grid) -->
+ <!-- ส่วนแสดงรายการสินค้า (Product Grid) -->
   <main id="products">
     <h2>สินค้าแนะนำ</h2>
+
+    <!-- แถบค้นหาและปุ่มกรองหมวดหมู่ -->
+    <div class="filter-bar">
+      <input type="text" id="search-input" placeholder="ค้นหาชื่อเสื้อผ้า..." />
+      <div class="category-buttons">
+        <button class="filter-btn active" data-category="all">ทั้งหมด</button>
+        <button class="filter-btn" data-category="tee">เสื้อยืด</button>
+        <button class="filter-btn" data-category="hoodie">ฮู้ด</button>
+        <button class="filter-btn" data-category="jacket">แจ็กเก็ต</button>
+      </div>
+    </div>
+
+    <div id="product-list" class="product-grid"></div>
+  </main>
     <div id="product-list" class="product-grid"></div>
   </main>
 

@@ -1,27 +1,32 @@
-// 1. ชุดข้อมูลสินค้า
+// 1. ชุดข้อมูลสินค้า (เพิ่ม property 'category' เพื่อระบุหมวดหมู่)
 const products = [
   {
     id: 1,
     name: 'Oversized Cotton Tee - White',
     price: 490,
+    category: 'tee',
     image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500'
   },
   {
     id: 2,
     name: 'Street Heavyweight Hoodie - Black',
     price: 1290,
+    category: 'hoodie',
     image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500'
   },
   {
     id: 3,
     name: 'Vintage Bomber Jacket',
     price: 1590,
+    category: 'jacket',
     image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500'
   }
 ];
 
-// 2. State เก็บรายการสินค้าที่ลูกค้ากดเลือก (เป็น Array)
+// 2. State เก็บรายการตะกร้า, หมวดหมู่ที่เลือก และคำค้นหาปัจจุบัน
 let cart = [];
+let currentCategory = 'all';
+let currentSearch = '';
 
 // 3. อ้างอิง Element บนหน้าเว็บ
 const productList = document.getElementById('product-list');
@@ -32,28 +37,64 @@ const closeCartBtn = document.getElementById('close-cart');
 const cartItemsContainer = document.getElementById('cart-items');
 const cartTotalElement = document.getElementById('cart-total');
 const checkoutBtn = document.getElementById('checkout-btn');
+const searchInput = document.getElementById('search-input');
+const filterButtons = document.querySelectorAll('.filter-btn');
 
-// 4. สร้างการ์ดสินค้าหน้าแรก
-products.forEach((item) => {
-  const card = document.createElement('article');
-  card.className = 'product-card';
+// 4. ฟังก์ชันแสดงรายการสินค้าตามเงื่อนไขการค้นหาและหมวดหมู่
+function renderProducts() {
+  productList.innerHTML = '';
 
-  card.innerHTML = `
-    <div>
-      <img src="${item.image}" alt="${item.name}">
-      <h3>${item.name}</h3>
-      <p>ราคา: ${item.price.toLocaleString()} บาท</p>
-    </div>
-    <button onclick="addToCart(${item.id}, this)">เพิ่มลงตะกร้า</button>
-  `;
+  // กรองสินค้าให้ตรงทั้งหมวดหมู่และคำค้นหา
+  const filteredProducts = products.filter((item) => {
+    const matchCategory = currentCategory === 'all' || item.category === currentCategory;
+    const matchSearch = item.name.toLowerCase().includes(currentSearch.toLowerCase());
+    return matchCategory && matchSearch;
+  });
 
-  productList.appendChild(card);
+  if (filteredProducts.length === 0) {
+    productList.innerHTML = '<p style="color:#777; grid-column: 1/-1; text-align:center; padding: 20px;">ไม่พบสินค้าที่ตรงกับการค้นหา</p>';
+    return;
+  }
+
+  filteredProducts.forEach((item) => {
+    const card = document.createElement('article');
+    card.className = 'product-card';
+
+    card.innerHTML = `
+      <div>
+        <img src="${item.image}" alt="${item.name}">
+        <h3>${item.name}</h3>
+        <p>ราคา: ${item.price.toLocaleString()} บาท</p>
+      </div>
+      <button onclick="addToCart(${item.id}, this)">เพิ่มลงตะกร้า</button>
+    `;
+
+    productList.appendChild(card);
+  });
+}
+
+// 5. ดักจับการพิมพ์ในช่องค้นหา (ทำงานทันทีทุกตัวอักษรที่พิมพ์)
+searchInput.addEventListener('input', (e) => {
+  currentSearch = e.target.value;
+  renderProducts();
 });
 
-// 5. เพิ่มสินค้าลงใน Array ตะกร้า
+// 6. ดักจับการกดปุ่มเลือกหมวดหมู่
+filterButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    // สลับไฮไลต์สีดำไปยังปุ่มที่เพิ่งกด
+    filterButtons.forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    currentCategory = btn.dataset.category;
+    renderProducts();
+  });
+});
+
+// 7. ระบบตะกร้าสินค้า (เพิ่ม / ลบ / คำนวณยอด)
 function addToCart(productId, buttonElement) {
   const selectedProduct = products.find((p) => p.id === productId);
-  cart.push(selectedProduct); // เก็บข้อมูลสินค้าชิ้นนั้นลงตะกร้า
+  cart.push(selectedProduct);
   updateCartUI();
 
   const originalText = buttonElement.textContent;
@@ -66,13 +107,11 @@ function addToCart(productId, buttonElement) {
   }, 800);
 }
 
-// 6. ลบสินค้าออกจากตะกร้าตามตำแหน่ง (Index)
 function removeFromCart(index) {
   cart.splice(index, 1);
   updateCartUI();
 }
 
-// 7. อัปเดตตัวเลขเมนู รายการในหน้าต่าง และคำนวณยอดเงินรวม
 function updateCartUI() {
   cartCountElement.textContent = cart.length;
   cartItemsContainer.innerHTML = '';
@@ -96,12 +135,10 @@ function updateCartUI() {
     cartItemsContainer.appendChild(row);
   });
 
-  // คำนวณยอดเงินรวมทั้งหมดด้วย reduce
   const total = cart.reduce((sum, item) => sum + item.price, 0);
   cartTotalElement.textContent = total.toLocaleString();
 }
 
-// 8. เปิด / ปิด หน้าต่างตะกร้า และกดยืนยันคำสั่งซื้อ
 cartLink.addEventListener('click', (e) => {
   e.preventDefault();
   updateCartUI();
@@ -119,3 +156,6 @@ checkoutBtn.addEventListener('click', () => {
   updateCartUI();
   cartModal.classList.add('hidden');
 });
+
+// 8. สั่งวาดสินค้าครั้งแรกตอนเปิดหน้าเว็บ
+renderProducts();
