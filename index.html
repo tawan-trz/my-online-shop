@@ -13,7 +13,7 @@
         <nav>
             <a href="#home">หน้าแรก</a>
             <a href="#products">สินค้าทั้งหมด</a>
-            <a href="#cart">ตะกร้าสินค้า (<span id="cart-count">0</span>)</a>
+            <a href="#cart" id="cart-link">ตะกร้าสินค้า (<span id="cart-count">0</span>)</a>
         </nav>
     </header>
 
@@ -34,6 +34,20 @@
     <footer>
         <p>&copy; 2026 TRZ STUDIO. All rights reserved.</p>
     </footer>
+    <!-- หน้าต่างสรุปรายการในตะกร้าสินค้า (Cart Modal) -->
+  <div id="cart-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>ตะกร้าสินค้าของคุณ</h3>
+        <button id="close-cart" class="close-btn">&times;</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="modal-footer">
+        <p class="total-text">ยอดรวมทั้งหมด: <span id="cart-total">0</span> บาท</p>
+        <button id="checkout-btn" class="checkout-btn">ยืนยันการสั่งซื้อ</button>
+      </div>
+    </div>
+  </div>
     <script src="script.js"></script>
 </body>
 </html>

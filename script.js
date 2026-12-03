@@ -1,4 +1,4 @@
-// 1. ชุดข้อมูลสินค้า (Array of Objects) จำลองข้อมูลจากฐานข้อมูล
+// 1. ชุดข้อมูลสินค้า
 const products = [
   {
     id: 1,
@@ -20,15 +20,20 @@ const products = [
   }
 ];
 
-// 2. State เก็บจำนวนสินค้าและยอดเงินรวม
-let cartCount = 0;
-let totalPrice = 0;
+// 2. State เก็บรายการสินค้าที่ลูกค้ากดเลือก (เป็น Array)
+let cart = [];
 
 // 3. อ้างอิง Element บนหน้าเว็บ
 const productList = document.getElementById('product-list');
 const cartCountElement = document.getElementById('cart-count');
+const cartModal = document.getElementById('cart-modal');
+const cartLink = document.getElementById('cart-link');
+const closeCartBtn = document.getElementById('close-cart');
+const cartItemsContainer = document.getElementById('cart-items');
+const cartTotalElement = document.getElementById('cart-total');
+const checkoutBtn = document.getElementById('checkout-btn');
 
-// 4. วนลูปอ่านข้อมูลสินค้าทีละชิ้น แล้วสร้างการ์ด HTML อัตโนมัติ
+// 4. สร้างการ์ดสินค้าหน้าแรก
 products.forEach((item) => {
   const card = document.createElement('article');
   card.className = 'product-card';
@@ -45,18 +50,12 @@ products.forEach((item) => {
   productList.appendChild(card);
 });
 
-// 5. ฟังก์ชันทำงานเมื่อกดปุ่มเพิ่มลงตะกร้า
+// 5. เพิ่มสินค้าลงใน Array ตะกร้า
 function addToCart(productId, buttonElement) {
-  // ค้นหาข้อมูลสินค้าที่ตรงกับ id ที่ถูกกด
   const selectedProduct = products.find((p) => p.id === productId);
+  cart.push(selectedProduct); // เก็บข้อมูลสินค้าชิ้นนั้นลงตะกร้า
+  updateCartUI();
 
-  cartCount += 1;
-  totalPrice += selectedProduct.price;
-
-  // อัปเดตตัวเลขบนแถบเมนู
-  cartCountElement.textContent = cartCount;
-
-  // เปลี่ยนสถานะปุ่มชั่วคราว
   const originalText = buttonElement.textContent;
   buttonElement.textContent = 'เพิ่มแล้ว ✓';
   buttonElement.style.backgroundColor = '#2e7d32';
@@ -65,6 +64,58 @@ function addToCart(productId, buttonElement) {
     buttonElement.textContent = originalText;
     buttonElement.style.backgroundColor = '#111111';
   }, 800);
-
-  console.log(`เพิ่ม: ${selectedProduct.name} | รวม ${cartCount} ชิ้น | ยอดเงินรวม: ${totalPrice.toLocaleString()} บาท`);
 }
+
+// 6. ลบสินค้าออกจากตะกร้าตามตำแหน่ง (Index)
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  updateCartUI();
+}
+
+// 7. อัปเดตตัวเลขเมนู รายการในหน้าต่าง และคำนวณยอดเงินรวม
+function updateCartUI() {
+  cartCountElement.textContent = cart.length;
+  cartItemsContainer.innerHTML = '';
+
+  if (cart.length === 0) {
+    cartItemsContainer.innerHTML = '<p style="text-align:center; color:#777;">ยังไม่มีสินค้าในตะกร้า</p>';
+    cartTotalElement.textContent = '0';
+    return;
+  }
+
+  cart.forEach((item, index) => {
+    const row = document.createElement('div');
+    row.className = 'cart-item-row';
+    row.innerHTML = `
+      <div>
+        <strong>${item.name}</strong>
+        <div style="font-size: 14px; color: #555;">${item.price.toLocaleString()} บาท</div>
+      </div>
+      <button class="remove-btn" onclick="removeFromCart(${index})">ลบ</button>
+    `;
+    cartItemsContainer.appendChild(row);
+  });
+
+  // คำนวณยอดเงินรวมทั้งหมดด้วย reduce
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+  cartTotalElement.textContent = total.toLocaleString();
+}
+
+// 8. เปิด / ปิด หน้าต่างตะกร้า และกดยืนยันคำสั่งซื้อ
+cartLink.addEventListener('click', (e) => {
+  e.preventDefault();
+  updateCartUI();
+  cartModal.classList.remove('hidden');
+});
+
+closeCartBtn.addEventListener('click', () => {
+  cartModal.classList.add('hidden');
+});
+
+checkoutBtn.addEventListener('click', () => {
+  if (cart.length === 0) return;
+  alert(`สั่งซื้อสำเร็จ! ยอดชำระทั้งหมด ${cartTotalElement.textContent} บาท ขอบคุณที่ใช้บริการ TRZ STUDIO`);
+  cart = [];
+  updateCartUI();
+  cartModal.classList.add('hidden');
+});
