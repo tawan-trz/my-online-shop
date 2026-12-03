@@ -24,7 +24,7 @@ const products = [
 ];
 
 // 2. State เก็บรายการตะกร้า, หมวดหมู่ที่เลือก และคำค้นหาปัจจุบัน
-let cart = [];
+let cart = JSON.parse(localStorage.getItem('trz_cart')) || [];
 let currentCategory = 'all';
 let currentSearch = '';
 
@@ -113,6 +113,7 @@ function removeFromCart(index) {
 }
 
 function updateCartUI() {
+  localStorage.setItem('trz_cart', JSON.stringify(cart));
   cartCountElement.textContent = cart.length;
   cartItemsContainer.innerHTML = '';
 
@@ -159,3 +160,4 @@ checkoutBtn.addEventListener('click', () => {
 
 // 8. สั่งวาดสินค้าครั้งแรกตอนเปิดหน้าเว็บ
 renderProducts();
+updateCartUI();
