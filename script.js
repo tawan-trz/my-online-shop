@@ -1,19 +1,30 @@
-// 1. State (ตัวแปรเก็บสถานะปัจจุบันของตะกร้า)
+// 1. State (ตัวแปรเก็บจำนวนสินค้า)
 let cartCount = 0;
 
-// 2. เลือกปุ่มทั้งหมดในหน้าเว็บมาเก็บไว้
+// 2. อ้างอิง Element บนหน้าเว็บ (ปุ่มกดทั้งหมด และตัวเลขบนเมนูตะกร้า)
 const buttons = document.querySelectorAll('button');
+const cartCountElement = document.getElementById('cart-count');
 
-// 3. วนลูปติดตัวดักจับเหตุการณ์ (Event Listener) ให้ปุ่มทุกปุ่ม
+// 3. วนลูปดักจับการคลิกของปุ่มทุกปุ่ม
 buttons.forEach((button) => {
   button.addEventListener('click', () => {
-    // เพิ่มจำนวนสินค้าทีละ 1
+    // บวกจำนวนสินค้าเพิ่ม 1
     cartCount = cartCount + 1;
-    
-    // แสดงค่าใน Console (เอาไว้ฝึกเช็กค่าเบื้องหลัง)
-    console.log('จำนวนสินค้าในตะกร้าตอนนี้:', cartCount);
-    
-    // แจ้งเตือนผู้ใช้
-    alert(`เพิ่มสินค้าลงตะกร้าแล้ว! (รวมทั้งหมด ${cartCount} ชิ้น)`);
+
+    // อัปเดตตัวเลขบนแถบเมนูหน้าเว็บจริง (แทนการใช้ alert)
+    cartCountElement.textContent = cartCount;
+
+    // เปลี่ยนข้อความบนปุ่มชั่วคราวให้รู้ว่ากดติดแล้ว
+    const originalText = button.textContent;
+    button.textContent = 'เพิ่มแล้ว ✓';
+    button.style.backgroundColor = '#2e7d32'; // เปลี่ยนสีปุ่มเป็นสีเขียว
+
+    // หน่วงเวลา 0.8 วินาที แล้วคืนค่าปุ่มกลับเป็นเหมือนเดิม
+    setTimeout(() => {
+      button.textContent = originalText;
+      button.style.backgroundColor = '#111111';
+    }, 800);
+
+    console.log('อัปเดตตะกร้าสำเร็จ จำนวนรวม:', cartCount);
   });
 });
